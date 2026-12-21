@@ -1,0 +1,385 @@
+/* Main colors are in :root at the top. Change them there. */
+@import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Karla:wght@400;500;700&display=swap");
+:root {
+  --bg: #fff7f6;
+  --soft: #ffd9e2;
+  --rose: #e63462;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #25101a; --card: #35172a; --soft: #4a1d33; --ink: #ffeef2; }
+}
+:root[data-theme="dark"] { --bg: #25101a; --card: #35172a; --soft: #4a1d33; --ink: #ffeef2; }
+
+/* top banner: rose with hearts */
+.tick { background: var(--rose); color: #fff; }
+.tick::before, .tick::after { content: "♥︎"; margin: 0 12px; color: var(--sun); }
+
+nav a { text-decoration-color: var(--rose); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:focus-visible { outline-color: var(--rose); }
+
+/* hero: rose frame and floating hearts */
+.hero { position: relative; }
+.hero img { border-color: var(--rose); }
+.hero::before { content: "♥︎"; position: absolute; right: 1%; top: 8px; font-size: 72px; line-height: 1; color: var(--rose); transform: rotate(14deg); }
+.hero::after { content: "♥︎"; position: absolute; right: 44%; bottom: 28px; font-size: 44px; line-height: 1; color: #ff8fab; transform: rotate(-12deg); }
+
+/* little heart after every headline */
+h2::after { content: "♥︎"; color: var(--rose); font-size: 0.7em; }
+
+article { border-color: #ffb3c6; }
+.chip:has(:checked) { background: var(--rose); color: #fff; }
+.chip input { accent-color: var(--rose); }
+
+footer::before { content: "♥︎ ♥︎ ♥︎"; display: block; color: var(--rose); letter-spacing: 6px; margin-bottom: 8px; }
+
+@media (max-width: 620px) {
+  .hero::before { font-size: 48px; right: 4%; top: 0; }
+  .hero::after { display: none; }
+}
+
+:root {
+  --bg: #fff7f6;
+  --card: #fff;
+  --ink: #2f2a12;
+  --sun: #e63462;
+  --soft: #ffd9e2;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  :root {
+  --bg: #fff7f6;
+  --soft: #ffd9e2;
+  --rose: #e63462;
+}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1a0c;
+    --card: #2b2712;
+    --ink: #fff8d6;
+    --soft: #3d3610;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1a0c;
+  --card: #2b2712;
+  --ink: #fff8d6;
+  --soft: #3d3610;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 17px/1.5 Fredoka,
+    "Trebuchet MS",
+    sans-serif;
+}
+.w {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.tick {
+  background: var(--sun);
+  color: #2f2a12;
+  text-align: center;
+  padding: 8px 14px;
+  font-weight: 500;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+.brand svg {
+  width: 56px;
+  display: block;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+nav a {
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn,
+button {
+  font:
+    500 17px Fredoka,
+    sans-serif;
+  background: var(--sun);
+  color: #2f2a12;
+  border: 2px solid #2f2a12;
+  border-radius: 99px;
+  padding: 10px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #2f2a12;
+  display: inline-block;
+}
+.btn:active,
+button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+:focus-visible {
+  outline: 3px solid #ff9f0a;
+  outline-offset: 3px;
+}
+section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+[hidden] {
+  display: none !important;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 32px;
+}
+h1 {
+  font-size: clamp(44px, 7vw, 80px);
+  line-height: 1;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: clamp(30px, 5vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+p {
+  margin: 0 0 24px;
+}
+.hero img {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 999px 999px 24px 24px;
+  border: 10px solid var(--sun);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--card);
+  border: 2px solid var(--soft);
+  border-radius: 24px;
+  padding: 24px;
+}
+article h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 16px 0 8px;
+}
+article p {
+  flex: 1;
+  margin-bottom: 20px;
+}
+.dots {
+  display: flex;
+}
+.dots i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: -8px;
+  border: 2px solid #2f2a12;
+}
+.grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.band {
+  background: var(--soft);
+}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 700px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  align-content: start;
+}
+.full {
+  grid-column: 1/-1;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+}
+#msg {
+  font-weight: 500;
+  margin: 16px 0 0;
+}
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  border-top: 2px solid var(--soft);
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .hero,
+  form {
+    grid-template-columns: 1fr;
+  }
+  #january .grid {
+    grid-template-columns: 1fr;
+  }
+  #portfolio .grid {
+    gap: 12px;
+  }
+  section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+legend {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 6px 14px;
+  background: var(--card);
+  cursor: pointer;
+}
+.chip input {
+  width: auto;
+  accent-color: #ff7b00;
+}
+.chip:has(:checked) {
+  background: var(--sun);
+  color: #2f2a12;
+}
+.chip i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #2f2a12;
+}
+ol {
+  margin: 0 0 32px;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 8px;
+}
+
+/* About me box on the portfolio page */
+.about {
+  margin-bottom: 48px;
+  padding: 24px 24px 0;
+  background: var(--card);
+  border: 5px solid var(--sun);
+  border-radius: 24px;
+}
+
+
+/* Loads the two fonts by itself, so you don't need a Google Fonts link in index.html.
+   (This line must stay at the very top of the file.) */
+
+/* Caprasimo = headlines, logo name and bouquet names. Karla = everything else.
+   Load this file AFTER styles.css in index.html so it takes priority. */
+
+body {
+  font-family: Karla, "Trebuchet MS", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.btn,
+button,
+input,
+select,
+textarea {
+  font-family: Karla, sans-serif;
+}
+
+.btn,
+button {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: Caprasimo, Georgia, serif;
+  font-weight: 400;
+}
+
+h1 {
+  line-height: 1;
+}
+
+
